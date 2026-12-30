@@ -1,0 +1,57 @@
+{
+  "name": "antigravity",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.js",
+    "dev": "node scripts/build-tokens.js && vite",
+    "build": "node scripts/build-tokens.js && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "electron:dev": "node scripts/build-tokens.js && electron .",
+    "electron:build": "node scripts/build-tokens.js && npm run build && electron-builder && node scripts/copy-to-testing.cjs"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0",
+    "firebase": "^12.15.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "recharts": "^3.8.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.5.0",
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3",
+    "eslint": "^9.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "eslint-plugin-tailwindcss": "^3.17.5",
+    "globals": "^17.6.0",
+    "postcss": "^8.5.15",
+    "style-dictionary": "^5.5.0",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.0.12"
+  },
+  "build": {
+    "appId": "com.worldgym.dashboard",
+    "productName": "WorldGym",
+    "directories": {
+      "output": "C:/Users/walte/.gemini/antigravity-ide/scratch/dist_electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron-main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}
