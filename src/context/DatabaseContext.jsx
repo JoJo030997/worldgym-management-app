@@ -81,13 +81,17 @@ export const DatabaseProvider = ({ children }) => {
         console.error('Failed parsing active user session', e);
       }
     }
+    // Live portfolio demo fallback when Firebase is unconfigured and no local PIN setup exists
+    if (!isFirebaseConfigured && !localStorage.getItem('gym_auth')) {
+      return { id: 'demo-admin', name: 'Demo Admin', role: 'Admin', email: 'demo@worldgym.local' };
+    }
     return null;
   });
 
   // Track if security PINs are configured
   const [pinsSetup, setPinsSetup] = useState(() => {
     const storedAuth = localStorage.getItem('gym_auth');
-    if (!storedAuth) return false;
+    if (!storedAuth) return !isFirebaseConfigured;
     try {
       const parsed = JSON.parse(storedAuth);
       return !!parsed.salt;
