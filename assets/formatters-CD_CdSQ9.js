@@ -1,0 +1,1 @@
+import{r as e,t}from"./vendor-date-fns-CXfslTu5.js";var n=(e,t=`Q`)=>e==null||isNaN(e)?`${t} 0.00`:`${t} ${Number(e).toFixed(2)}`,r=(n,r=`dd/MM/yyyy`)=>{if(!n)return`N/A`;try{return e(typeof n==`string`?t(n):new Date(n),r)}catch(e){return console.error(`Error formatting date`,e),n}};export{r as n,n as t};
